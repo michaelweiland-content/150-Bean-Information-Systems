@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story of the Bean: Information Systems Lens</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --maroon: #8c1d40;
+      --gold: #ffc627;
+      --black: #191919;
+      --gray-2: #484848;
+      --gray-4: #bfbfbf;
+      --gray-5: #d0d0d0;
+      --gray-6: #e8e8e8;
+      --gray-7: #fafafa;
+      --white: #ffffff;
+      --blue: #00658b;
+      --green: #3f6811;
+      --focus: #005ea8;
+      --danger: #a71930;
+      --soft-gold: #fff7dc;
+      --soft-maroon: #fbedf2;
+      --soft-blue: #eaf7fc;
+      --soft-green: #edf7e8;
+      --line: #d0d0d0;
+    }
+
+    #is-activity, #is-activity * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: #f5f5f5;
+      color: var(--black);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+    #is-activity {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    #is-activity .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: 4px;
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 700;
+    }
+    #is-activity .skip-link:focus {
+      top: 12px;
+      outline: 3px solid var(--white);
+      outline-offset: 2px;
+    }
+    #is-activity .course-header {
+      border-bottom: 8px solid var(--gold);
+      background: var(--maroon);
+      color: var(--white);
+    }
+    #is-activity .header-inner, #is-activity main {
+      width: min(1180px, 100%);
+      min-width: 0;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    #is-activity .header-inner { padding: 30px clamp(18px, 4vw, 48px); }
+    #is-activity .eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: .82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    #is-activity h1 {
+      margin: 0;
+      font-size: 2.8rem;
+      line-height: 1.08;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+    #is-activity .course-header p:last-child { margin: 12px 0 0; font-size: 1.05rem; }
+    #is-activity main { padding: 24px clamp(14px, 3vw, 32px) 52px; }
+    #is-activity h2 {
+      margin: 0 0 10px;
+      color: var(--maroon);
+      font-size: 1.9rem;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    #is-activity h3 {
+      margin: 22px 0 8px;
+      font-size: 1.2rem;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+    #is-activity p { margin: 0 0 12px; overflow-wrap: anywhere; }
+    #is-activity ul, #is-activity ol { margin: 0 0 16px; padding-left: 25px; }
+    #is-activity li + li { margin-top: 7px; }
+    #is-activity a { color: var(--blue); font-weight: 700; }
+    #is-activity button, #is-activity select, #is-activity textarea, #is-activity input { font: inherit; }
+    #is-activity button, #is-activity select, #is-activity textarea, #is-activity input[type="radio"] { scroll-margin: 90px; }
+    #is-activity button:focus-visible, #is-activity select:focus-visible,
+    #is-activity textarea:focus-visible, #is-activity input:focus-visible,
+    #is-activity [tabindex="0"]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    #is-activity .activity-intro {
+      margin-bottom: 18px;
+      padding: 20px 24px;
+      border: 1px solid var(--line);
+      border-left: 8px solid var(--gold);
+      border-radius: 8px;
+      background: var(--white);
+    }
+    #is-activity .scoring-note {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border: 1px solid #e8cf7a;
+      border-radius: 5px;
+      background: var(--soft-gold);
+    }
+    #is-activity .tab-list {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      gap: 0 8px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border-bottom: 3px solid var(--line);
+    }
+    #is-activity .tab-button {
+      flex: 0 0 auto;
+      min-height: 52px;
+      margin: 0 0 -3px;
+      padding: 12px 14px;
+      border: 2px solid transparent;
+      border-bottom: 3px solid var(--line);
+      border-radius: 7px 7px 0 0;
+      background: var(--gray-6);
+      color: var(--black);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #is-activity .tab-button:hover { background: var(--gray-5); }
+    #is-activity .tab-button[aria-selected="true"] {
+      border-color: var(--maroon);
+      border-bottom-color: var(--maroon);
+      background: var(--maroon);
+      color: var(--white);
+    }
+    #is-activity .tab-panel {
+      padding: clamp(22px, 4vw, 42px);
+      border: 2px solid var(--line);
+      border-top: 0;
+      background: var(--white);
+    }
+    #is-activity .callout, #is-activity .ai-note, #is-activity .evidence-note,
+    #is-activity .optional-box {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border-radius: 6px;
+    }
+    #is-activity .callout { border-left: 7px solid var(--gold); background: var(--soft-gold); }
+    #is-activity .ai-note { border-left: 7px solid var(--blue); background: var(--soft-blue); }
+    #is-activity .evidence-note { border-left: 7px solid var(--maroon); background: var(--soft-maroon); }
+    #is-activity .optional-box { border: 2px solid var(--line); background: var(--gray-7); }
+    #is-activity .artifact-heading { margin-top: 30px; padding-top: 16px; border-top: 5px solid var(--gold); }
+    #is-activity .table-wrap {
+      max-width: 100%;
+      margin: 14px 0 22px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+    #is-activity table { width: 100%; min-width: 680px; border-collapse: collapse; }
+    #is-activity th, #is-activity td {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+    #is-activity th { background: var(--gray-6); }
+    #is-activity .control-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 10px;
+      align-items: stretch;
+      margin: 18px 0 24px;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+    #is-activity .control-steps li {
+      min-height: 145px;
+      margin: 0;
+      padding: 13px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      counter-increment: step;
+    }
+    #is-activity .control-steps li::before {
+      display: block;
+      width: 31px;
+      height: 31px;
+      margin-bottom: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      content: counter(step);
+      font-weight: 700;
+      line-height: 31px;
+      text-align: center;
+    }
+    #is-activity .research-list, #is-activity .path-list { margin: 16px 0 24px; padding-left: 24px; }
+    #is-activity .research-list li, #is-activity .path-list li {
+      padding: 11px 0 11px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    #is-activity .question-card {
+      margin: 18px 0;
+      padding: 18px;
+      border: 2px solid var(--line);
+      border-radius: 7px;
+      background: var(--white);
+    }
+    #is-activity fieldset { margin: 0; padding: 0; border: 0; }
+    #is-activity legend { margin-bottom: 10px; font-weight: 700; }
+    #is-activity .choice-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      margin: 9px 0;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--gray-7);
+      cursor: pointer;
+    }
+    #is-activity .choice-row:hover { background: var(--soft-gold); }
+    #is-activity input[type="radio"], #is-activity input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--maroon);
+    }
+    #is-activity .match-list { display: grid; gap: 10px; margin-top: 10px; }
+    #is-activity .match-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(230px, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--gray-7);
+    }
+    #is-activity .match-row span { font-weight: 700; }
+    #is-activity select, #is-activity textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 9px 11px;
+      border: 2px solid #747474;
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--black);
+    }
+    #is-activity textarea { min-height: 120px; resize: vertical; }
+    #is-activity .optional-box label { display: block; margin: 12px 0 7px; font-weight: 700; }
+    #is-activity .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    #is-activity button {
+      min-height: 46px;
+      padding: 10px 16px;
+      border: 2px solid var(--maroon);
+      border-radius: 5px;
+      background: var(--maroon);
+      color: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #is-activity button:hover:not(:disabled) { background: #6f1733; }
+    #is-activity button:disabled {
+      border-color: var(--gray-4);
+      background: var(--gray-6);
+      color: var(--gray-2);
+      cursor: not-allowed;
+    }
+    #is-activity .secondary-button { border-color: var(--gray-2); background: var(--gray-2); }
+    #is-activity .secondary-button:hover:not(:disabled) { background: var(--black); }
+    #is-activity .submit-button { min-height: 52px; box-shadow: 0 0 0 4px var(--gold); font-size: 1.05rem; }
+    #is-activity .error-message, #is-activity .feedback, #is-activity .submission-status {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 5px;
+    }
+    #is-activity .error-message { border-left: 7px solid var(--danger); background: #fff3f3; }
+    #is-activity .feedback { border-left: 7px solid var(--blue); background: var(--soft-blue); }
+    #is-activity .completion-controls {
+      margin-top: 24px;
+      padding: 17px;
+      border: 2px solid var(--maroon);
+      border-radius: 7px;
+      background: var(--soft-maroon);
+    }
+    #is-activity .score-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    #is-activity .summary-item { padding: 14px; border-left: 6px solid var(--gold); background: var(--soft-gold); }
+    #is-activity .summary-item strong { display: block; color: var(--maroon); font-size: 1.25rem; }
+    #is-activity .submission-status { border-left: 7px solid var(--blue); background: var(--soft-blue); }
+    #is-activity .submission-status.success { border-left-color: var(--green); background: var(--soft-green); }
+    #is-activity .print-takeaway { display: none; }
+
+    @media (max-width: 930px) {
+      #is-activity .control-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #is-activity .score-summary { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      #is-activity h1 { font-size: 2rem; }
+      #is-activity h2 { font-size: 1.45rem; }
+      #is-activity .tab-list, #is-activity .controls { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      #is-activity .tab-button {
+        width: 100%;
+        margin: 0;
+        border: 2px solid transparent;
+        border-radius: 6px;
+        text-align: left;
+      }
+      #is-activity .tab-panel { margin-top: 8px; border-top: 2px solid var(--line); border-radius: 7px; }
+      #is-activity .control-steps { grid-template-columns: 1fr; }
+      #is-activity .match-row { grid-template-columns: 1fr; gap: 8px; }
+      #is-activity .controls button, #is-activity .submit-button, #is-activity .secondary-button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #is-activity *, #is-activity *::before, #is-activity *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+    @media print {
+      @page { margin: .65in; }
+      #is-activity .skip-link, #is-activity .course-header, #is-activity main { display: none !important; }
+      body { background: var(--white); }
+      #is-activity .print-takeaway { display: block; color: var(--black); font-size: 11pt; }
+      #is-activity .print-takeaway h1 {
+        padding-bottom: 10px;
+        border-bottom: 4px solid var(--gold);
+        color: var(--maroon);
+        font-size: 24pt;
+      }
+      #is-activity .print-takeaway h2 { margin-top: 22px; color: var(--maroon); font-size: 15pt; }
+      #is-activity .print-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 18px 0;
+      }
+      #is-activity .print-summary div { padding: 10px; border: 1px solid var(--gray-4); }
+      #is-activity .print-summary strong { display: block; }
+      #is-activity .print-results { columns: 2; column-gap: 28px; }
+      #is-activity .print-results li { break-inside: avoid; margin-bottom: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="is-activity">
+    <a class="skip-link" href="#is-main">Skip to main content</a>
+    <header class="course-header">
+      <div class="header-inner">
+        <p class="eyebrow">WPC 150 Scenario</p>
+        <h1>The Story of the Bean: Information Systems Lens</h1>
+        <p>Follow the bean as partner records become useful information, then decide how Copper Cup should share and protect a modest traceability pilot.</p>
+      </div>
+    </header>
+
+    <main id="is-main">
+      <section class="activity-intro" aria-labelledby="activity-heading">
+        <h2 id="activity-heading">How This Chapter Works</h2>
+        <p>Read the narrative, inspect the information artifacts, and complete all 10 objective checks. You may revise your work before the required Canvas submission step.</p>
+        <div class="scoring-note"><strong>Canvas scoring:</strong> Ten Information Systems checks are worth 10 points each. Your pilot preference and note are optional and unscored.</div>
+      </section>
+
+      <nav class="tab-list" role="tablist" aria-label="Information Systems scenario sections">
+        <button class="tab-button" id="tab-context" type="button" role="tab" aria-selected="true" aria-controls="panel-context">Context</button>
+        <button class="tab-button" id="tab-narrative" type="button" role="tab" aria-selected="false" aria-controls="panel-narrative" tabindex="-1">Narrative</button>
+        <button class="tab-button" id="tab-data" type="button" role="tab" aria-selected="false" aria-controls="panel-data" tabindex="-1">Information</button>
+        <button class="tab-button" id="tab-networks" type="button" role="tab" aria-selected="false" aria-controls="panel-networks" tabindex="-1">Networks</button>
+        <button class="tab-button" id="tab-risk" type="button" role="tab" aria-selected="false" aria-controls="panel-risk" tabindex="-1">People &amp; Risk</button>
+        <button class="tab-button" id="tab-paths" type="button" role="tab" aria-selected="false" aria-controls="panel-paths" tabindex="-1">Programs &amp; Paths</button>
+        <button class="tab-button" id="tab-decision" type="button" role="tab" aria-selected="false" aria-controls="panel-decision" tabindex="-1">Decision</button>
+        <button class="tab-button" id="tab-practice" type="button" role="tab" aria-selected="false" aria-controls="panel-practice" tabindex="-1">Practice</button>
+        <button class="tab-button" id="tab-submit" type="button" role="tab" aria-selected="false" aria-controls="panel-submit" tabindex="-1" hidden>Submit</button>
+      </nav>
+
+      <article class="tab-panel" id="panel-context" role="tabpanel" tabindex="0" aria-labelledby="tab-context">
+        <h2>Scenario Context</h2>
+        <p>Copper Cup Coffee, a fictional independent Arizona cafe, wants customers to see a trustworthy part of the journey behind a featured coffee. Owner Elena Torres asks Maya Alvarez, a first-year W. P. Carey student and part-time employee, to help review a small technology proposal.</p>
+        <p>The coffee travels through a credible partner network: Valle Verde Coffee Cooperative records the lot, Northstar Coffee Importers manages import documents, Sonoran Roasting Company records roast information, Desert Line Logistics reports deliveries, and Copper Cup serves the finished drink. TracePoint Systems has proposed a cloud service that could connect selected records and produce a public QR page.</p>
+        <p>No other department has made a prior decision for Copper Cup. This module begins with an open Information Systems question.</p>
+        <div class="callout"><p><strong>Information Systems decision:</strong> What information should Copper Cup capture, how should it move among partners, and what controls should protect it?</p></div>
+        <div class="evidence-note">
+          <h3>TracePoint's Draft Proposal</h3>
+          <p>The vendor can create partner accounts, store lot and shipment events, generate a customer page, and provide a dashboard. Its optional marketing feature would also collect each customer's phone number, precise location, device identifier, and open-ended tasting notes.</p>
+        </div>
+        <p>Maya's task is not simply to approve or reject a product. She first observes how Copper Cup and its partners create, check, and use records. She then separates the business problem from the proposed technology, compares what Copper Cup could build with what it could procure, and identifies how results would be monitored after launch.</p>
+        <div class="ai-note">
+          <h3>AI at Work: Start With the Task</h3>
+          <p>AI could help Maya organize field definitions, identify missing data, or draft risk scenarios. It is optional. Copper Cup still must decide what information is necessary, verify source records, protect personal and confidential data, and assign accountable human owners.</p>
+        </div>
+      </article>
+
+      <article class="tab-panel" id="panel-narrative" role="tabpanel" tabindex="0" aria-labelledby="tab-narrative" hidden>
+        <h2>Information Systems: When the Bean Becomes Information</h2>
+        <p>The bean is physical, but its story also moves as data. A cooperative records a lot identifier and harvest details. An importer records documents and shipment events. A roaster records a roast date and batch. A cafe records inventory, sales, and the public facts it chooses to show. Those records do not automatically become useful merely because they exist.</p>
+        <p>An information system combines <strong>people, processes, data, and technology</strong> to support work and decisions. The people decide what questions matter. Processes define how records are created and checked. Data represent events and conditions. Technology stores, transforms, transmits, and displays selected information.</p>
+        <p>Business technology has moved far beyond isolated back-office automation and technical support. Contemporary systems connect the <strong>front office</strong>, where customers order and pay; the <strong>middle of the business</strong>, where purchasing, production, and logistics occur; and the <strong>back office</strong>, where finance, accounting, and human resources operate. Information Systems serves as a connective operating layer across all three.</p>
+        <p>That expanded role creates value, but it also makes system quality, access, privacy, and continuity business responsibilities rather than concerns for a technical team alone. Information Systems professionals often help observe a process, collect requirements, analyze alternatives, design or procure a solution, coordinate implementation, and monitor whether the solution produces its intended result.</p>
+        <p>For Copper Cup, a row that says <strong>LOT-27, arrived 8:14 a.m.</strong> is data. It becomes useful information when an authorized person understands what the code means, knows the timestamp is accurate, and can use the record to answer a relevant question. Maya evaluates whether information is accurate, timely, relevant, sufficiently complete, consistent, and available to the right people in a usable form.</p>
+        <p>Different business questions require different information. <strong>Operational information</strong> supports daily transactions such as receiving a shipment. <strong>Managerial information</strong> summarizes performance for planning and control. <strong>Strategic information</strong> helps leaders examine longer-term patterns, alternatives, and external conditions. Information may also be internal or external, and structured, semi-structured, or unstructured.</p>
+        <p>Structured lot events can be stored in a database. Validated history from several sources can be transformed into a warehouse or analytical environment. Dashboards and analyses can describe what happened, diagnose possible causes, predict plausible outcomes, or compare actions. The sophistication of the tool does not repair weak definitions or unreliable source data.</p>
+        <p>This is why Information Systems is a business discipline. Maya is not choosing software in isolation. She is translating a business purpose into information requirements, deciding who needs access, tracing dependencies across organizations, and making tradeoffs among usefulness, cost, security, privacy, and stability. She must also communicate with employees, business leaders, partners, and technical vendors who may describe the same problem in different ways.</p>
+        <div class="callout"><p><strong>The core lesson:</strong> Better information is fit for a defined use. More data, more dashboards, or more AI do not automatically produce a better decision.</p></div>
+      </article>
+
+      <article class="tab-panel" id="panel-data" role="tabpanel" tabindex="0" aria-labelledby="tab-data" hidden>
+        <h2>From Data to Useful Information</h2>
+        <p>Maya maps each record to a purpose, owner, user, and quality check. That work keeps the public story connected to source evidence and prevents Copper Cup from collecting information simply because the vendor can.</p>
+        <p>The work follows a progression. <strong>Data</strong> are raw recorded facts. Organized data become <strong>information</strong> when they have meaning and context. People combine information with experience to build <strong>knowledge</strong>. Analysis may reveal an <strong>insight</strong>, but responsible action still requires judgment about what the evidence supports.</p>
+        <h3 class="artifact-heading">Artifact: Traceability Information Register</h3>
+        <div class="table-wrap" role="region" aria-label="Traceability information register" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Data Element</th><th scope="col">Source and Type</th><th scope="col">Business Use</th><th scope="col">Quality or Access Check</th></tr></thead>
+            <tbody>
+              <tr><td>Lot identifier</td><td>Cooperative; structured operational data</td><td>Connect records to one coffee lot</td><td>Required, unique, and format-validated</td></tr>
+              <tr><td>Import verification status</td><td>Importer; structured external data</td><td>Confirm documentation is available</td><td>Show source and last review date</td></tr>
+              <tr><td>Roast date and batch</td><td>Roaster; structured operational data</td><td>Support receiving and product display</td><td>Match purchase order and receiving record</td></tr>
+              <tr><td>Delivery event</td><td>Logistics provider; time-stamped event</td><td>Monitor expected and actual arrival</td><td>Flag missing or conflicting timestamps</td></tr>
+              <tr><td>Verified origin summary</td><td>Approved records; public information</td><td>Populate the customer QR page</td><td>Publish only supported, current statements</td></tr>
+              <tr><td>Customer phone and location</td><td>Customer device; personal data</td><td>Not required for traceability</td><td>Exclude from the minimum pilot</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>How the Records Move</h3>
+        <ol class="control-steps">
+          <li><strong>Capture.</strong><br>A partner records an event close to where it occurs.</li>
+          <li><strong>Validate.</strong><br>Rules and people check required fields and conflicts.</li>
+          <li><strong>Integrate.</strong><br>Shared identifiers connect approved partner records.</li>
+          <li><strong>Analyze.</strong><br>Dashboards summarize status, exceptions, and trends.</li>
+          <li><strong>Communicate.</strong><br>Each user sees only information appropriate to the purpose.</li>
+        </ol>
+        <p>Analytics is not only a mathematical exercise. A data professional may have to locate messy records, reconcile definitions, select an appropriate method, interpret the result, and explain what it means to a decision-maker. A dashboard that reports a delayed shipment is useful only when someone can distinguish a real exception from a missing or incorrectly entered event.</p>
+        <div class="ai-note">
+          <h3>AI at Work: Organize, Then Verify</h3>
+          <p>Maya may ask an approved AI tool to group proposed fields by purpose, detect inconsistent names, or suggest validation rules. She should use fictional or authorized data, compare the output with the register, and reject fields or claims that lack a business purpose and a reliable source.</p>
+        </div>
+      </article>
+
+      <article class="tab-panel" id="panel-networks" role="tabpanel" tabindex="0" aria-labelledby="tab-networks" hidden>
+        <h2>Networks, the Web, and Cloud Services</h2>
+        <p>The same information can travel through different network environments. The label depends on who may enter and how access is controlled.</p>
+        <div class="table-wrap" role="region" aria-label="Network environment comparison" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Environment</th><th scope="col">Scope</th><th scope="col">Copper Cup Example</th></tr></thead>
+            <tbody>
+              <tr><td>Internet</td><td>Public global network of connected networks</td><td>Customers open the public QR story page</td></tr>
+              <tr><td>Intranet</td><td>Private resources for authorized insiders</td><td>Employees read receiving procedures and internal alerts</td></tr>
+              <tr><td>Extranet</td><td>Controlled access shared with outside organizations</td><td>Approved partners enter and review lot events</td></tr>
+              <tr><td>Virtual private network</td><td>Protected connection over another network</td><td>An administrator reaches restricted resources remotely</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>LAN and WAN</h3>
+        <p>A <strong>local area network (LAN)</strong> connects devices within a limited area such as Copper Cup's cafe. A <strong>wide area network (WAN)</strong> connects networks across larger geographic distances. The internet is the largest example of interconnected networks, but a business may also use private WAN services.</p>
+        <h3>Cloud Tradeoffs</h3>
+        <p>Cloud computing provides on-demand network access to shared, configurable resources. For a small cafe, a cloud service may lower setup effort, support access across partners, and scale without Copper Cup operating its own server. The tradeoff is dependency: cost can change with use, internet or provider outages affect access, configuration errors can expose data, and switching vendors may be difficult.</p>
+        <h3>Broadband, 5G, Web 2.0, and Web3</h3>
+        <p>Broadband and mobile networks made media-rich, interactive, always-connected services practical at large scale. That connectivity supported the participatory applications commonly called <strong>Web 2.0</strong>, including social platforms, shared content, and cloud applications. Fifth-generation mobile networks can add capacity, lower latency, and support more connected devices, extending mobile and real-time uses.</p>
+        <p><strong>Web3</strong> is an evolving label rather than one settled technical standard. It often refers to decentralized applications, digital assets, or user-controlled identity. Faster connectivity can help people use such services, but 5G alone did not create them; distributed computing, cryptography, governance, and business models also matter.</p>
+        <p><a href="https://csrc.nist.gov/pubs/sp/800/145/final" target="_blank" rel="noopener">Read the NIST definition of cloud computing</a> and <a href="https://docs.fcc.gov/public/attachments/DOC-366146A1.pdf" target="_blank" rel="noopener">explore the FCC 5G explainer (PDF)</a>.</p>
+      </article>
+
+      <article class="tab-panel" id="panel-risk" role="tabpanel" tabindex="0" aria-labelledby="tab-risk" hidden>
+        <h2>People, Security, Privacy, and Stability</h2>
+        <p>A system changes work as well as data. Copper Cup must train employees, define responsibility, support new procedures, and avoid using monitoring or automated evaluation in ways that are hidden, irrelevant, or unfair. Automation may remove some tasks while creating others that require interpretation, coordination, exception handling, and judgment.</p>
+        <p>Information systems also shape society. Platforms and algorithms influence which information people encounter and how organizations reach them. Networked services can expand access to information, education, work, and markets, but unequal access to devices, connectivity, training, or opportunity can preserve or deepen inequity. System design therefore has consequences beyond speed and cost.</p>
+        <p>Connected and remote work expands the number of accounts, devices, networks, and vendors that may become paths into an organization. Copper Cup's partner access is useful precisely because it crosses organizational boundaries; those same connections increase the surface that must be secured and monitored.</p>
+        <ul class="research-list">
+          <li><strong>Human resources:</strong> Which tasks change, who needs training, how will employees report errors, and could monitoring or automation create bias?</li>
+          <li><strong>Security:</strong> How will Copper Cup protect confidentiality, preserve record integrity, and maintain availability for authorized users?</li>
+          <li><strong>Privacy:</strong> Is each personal data element necessary for a stated purpose, and are notice, retention, access, and deletion rules clear?</li>
+          <li><strong>Stability:</strong> What happens during an outage, integration failure, vendor closure, or corrupted backup?</li>
+        </ul>
+        <h3 class="artifact-heading">Artifact: Minimum Pilot Controls</h3>
+        <div class="table-wrap" role="region" aria-label="Minimum pilot controls" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Control</th><th scope="col">Purpose</th><th scope="col">Limitation</th></tr></thead>
+            <tbody>
+              <tr><td>Role-based access and multifactor authentication</td><td>Reduce unnecessary account access</td><td>Cannot prevent every stolen credential or mistake</td></tr>
+              <tr><td>Required fields and conflict alerts</td><td>Improve completeness and consistency</td><td>Cannot prove every source entry is true</td></tr>
+              <tr><td>Encryption in transit and at rest</td><td>Reduce exposure of readable data</td><td>Does not replace access controls or key management</td></tr>
+              <tr><td>Backups, recovery tests, and offline procedure</td><td>Support continuity after disruption</td><td>Recovery still takes time and trained people</td></tr>
+              <tr><td>Retention schedule and vendor exit plan</td><td>Limit unnecessary data and lock-in</td><td>Requires ownership, review, and enforcement</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ai-note">
+          <h3>AI at Work: Augment, Redesign, or Decline</h3>
+          <p>AI can help classify records, detect unusual entries, or extend what an employee can examine. It may also change jobs by automating routine work and increasing the need for interpretation, oversight, and communication. Because AI can expose sensitive data, reproduce bias, or produce confident errors, Copper Cup may decide not to use it when a simple validation rule, trained employee, or ordinary dashboard performs the task with less risk.</p>
+        </div>
+      </article>
+
+      <article class="tab-panel" id="panel-paths" role="tabpanel" tabindex="0" aria-labelledby="tab-paths" hidden>
+        <h2>Information Systems Degrees, Research, and Paths</h2>
+        <p>W. P. Carey's Department of Information Systems connects technical knowledge with business purpose. Its public curriculum emphasizes technical ability, critical thinking, teamwork, communication, and project management. The field prepares students to bridge business and technical perspectives as technology becomes embedded in nearly every organization and industry. The department describes a mindful approach to AI, analytics, and technology that considers ethics, bias, privacy, trust, and social impact.</p>
+        <h3>Undergraduate Degrees and Certificates</h3>
+        <ul class="path-list">
+          <li><strong>Artificial Intelligence in Business, BS:</strong> Applies AI knowledge and business judgment to organizational opportunities and responsible value creation.</li>
+          <li><strong>Business Data Analytics, BS:</strong> Develops data discovery, preparation, modeling, visualization, interpretation, and analytical decision skills.</li>
+          <li><strong>Computer Information Systems, BS:</strong> Builds skills in databases, programming, web and mobile applications, systems analysis, integration, maintenance, security, and project work.</li>
+          <li><strong>Information Security, BA:</strong> Connects business knowledge with threats, risk, controls, and organizational security.</li>
+          <li><strong>Certificates:</strong> Applied Business Data Analytics and Digital Business Innovation provide additional W. P. Carey pathways.</li>
+        </ul>
+        <p><a href="https://wpcarey.asu.edu/information-systems-degrees/undergraduate" target="_blank" rel="noopener">Explore W. P. Carey undergraduate Information Systems programs</a>.</p>
+        <h3>Research With Business and Social Impact</h3>
+        <ul class="research-list">
+          <li><strong>AI, augmented intelligence, and business analytics:</strong> How data and emerging technologies can strengthen human performance and organizational value while creating new responsibilities.</li>
+          <li><strong>Health information technology:</strong> How systems and data can improve health operations and outcomes.</li>
+          <li><strong>Security, privacy, and false information:</strong> How people and organizations manage cyber risk, trust, protection, and harmful uses of digital systems.</li>
+          <li><strong>Digital platforms and markets:</strong> How mobile services, social media, online communities, e-commerce, and platform design reshape organizations and behavior.</li>
+          <li><strong>Education and access:</strong> How online learning, cloud infrastructure, and access to information can expand opportunity while revealing digital divides.</li>
+          <li><strong>Applied collaboration:</strong> AIDA, the Actionable Analytics Lab, the Digital Society Initiative, and industry partnerships connect research with public and business problems.</li>
+        </ul>
+        <h3>Careers in Changing Contexts</h3>
+        <p>Information Systems graduates may work as business or systems analysts, business intelligence or data analysts, database or network administrators, application developers, technology consultants, project or operations managers, product professionals, and information security or risk analysts. With experience, some move into roles such as Information Systems director or chief information officer. Others work for consulting or technology companies that help many organizations transform their processes. Titles change as AI, cloud services, cybersecurity, data regulation, and digital platforms change, but the enduring work is translating between business needs and technology choices.</p>
+        <h3>Student and Alumni Experience</h3>
+        <p>Public W. P. Carey profiles show students applying analytics to real clients, learning through team projects and competitions, and carrying database, communication, and risk skills into internships and careers. A 2024 Business Data Analytics graduate described an applied capstone with the Glendale Police Department as a way to see data connect to field operations. Earlier CIS and analytics alumni similarly emphasized applicable coursework, teamwork, and career transfer. These examples illustrate possible experiences; they do not represent every student's view.</p>
+        <p><a href="https://news.wpcarey.asu.edu/20251202-w-p-carey-alum-paridhi-saboo-found-passion-analytics-and-real-estate-during-undergraduate" target="_blank" rel="noopener">Read the Business Data Analytics alumni profile</a> and <a href="https://news.wpcarey.asu.edu/20220523-myriad-benefits-business-school-competitions" target="_blank" rel="noopener">see Information Systems students discuss competitions and professional growth</a>.</p>
+        <h3>Ways to Become Involved</h3>
+        <p>The Department of Information Systems Club, or DISC, connects students with professional development, leadership, collaboration, community involvement, and industry contacts. Students can also explore research labs, faculty projects, competitions, internships, certificates, and more than 40 W. P. Carey student organizations.</p>
+        <p><a href="https://wpcarey.asu.edu/information-systems-degrees/student-organizations" target="_blank" rel="noopener">Explore Information Systems student organizations</a>.</p>
+        <div class="callout">
+          <p><strong>Charter, mission, and vision connection:</strong> ASU's Charter emphasizes inclusion, public-value research, and responsibility for the communities it serves. W. P. Carey's mission emphasizes educating talent, producing impactful research, and engaging with business, government, communities, and campus; its vision emphasizes access, excellence, and innovation in business knowledge. The Information Systems department advances those commitments through multiple degree pathways, community and industry collaboration, research with business and social impact, and responsible approaches to technology.</p>
+          <p><a href="https://www.asu.edu/about/charter-mission" target="_blank" rel="noopener">Read the ASU Charter</a> and <a href="https://wpcarey.asu.edu/strategic-plan" target="_blank" rel="noopener">review W. P. Carey's mission and vision</a>.</p>
+        </div>
+      </article>
+
+      <article class="tab-panel" id="panel-decision" role="tabpanel" tabindex="0" aria-labelledby="tab-decision" hidden>
+        <h2>System Decision</h2>
+        <p>TracePoint presents three configurations. Copper Cup is not selecting a permanent enterprise platform. It is deciding what a limited pilot should test and what safeguards should exist before information is shared.</p>
+        <h3 class="artifact-heading">Artifact: Pilot Configuration Comparison</h3>
+        <div class="table-wrap" role="region" aria-label="Traceability pilot configuration comparison" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Configuration</th><th scope="col">Information and Access</th><th scope="col">Benefit</th><th scope="col">Concern</th></tr></thead>
+            <tbody>
+              <tr><td>A. Collect Everything</td><td>All partner records plus customer phone, precise location, device ID, and notes</td><td>More data for possible future analysis</td><td>Unclear purpose, greater privacy exposure, and higher control burden</td></tr>
+              <tr><td>B. Minimum-Useful Pilot</td><td>Verified lot, import, roast, and delivery fields; role-based partner access; supported public summary</td><td>Tests traceability with bounded data and explicit controls</td><td>Requires definitions, training, review, backups, and an exit plan</td></tr>
+              <tr><td>C. Separate Files</td><td>Partners email spreadsheets; employees manually assemble each public story</td><td>Low setup effort and familiar tools</td><td>Version conflicts, weak access tracking, delays, and fragile continuity</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="evidence-note">
+          <h3>Maya's Design Rule</h3>
+          <p>Collect the minimum information needed for a defined purpose; verify source and meaning; give access by role; publish only supported facts; prepare for error, outage, and vendor exit; expand only after the pilot demonstrates value and control.</p>
+        </div>
+        <div class="ai-note">
+          <h3>Where AI Fits</h3>
+          <p>An approved AI tool could compare field names or summarize exception reports. It should not decide access rights, invent missing traceability facts, or receive personal or partner-confidential data without authorization and protection.</p>
+        </div>
+      </article>
+
+      <article class="tab-panel" id="panel-practice" role="tabpanel" tabindex="0" aria-labelledby="tab-practice" hidden>
+        <h2>Practice: Read the Information System</h2>
+        <p>Complete all 10 objective checks. You will make decisions, select all applicable evidence, match examples, classify risks, and diagnose an inaccurate claim. Select <strong>Check My Information Systems Reading</strong> for explanatory feedback. You may change responses and check again before submitting to Canvas.</p>
+        <form id="practice-form" novalidate>
+          <section class="question-card" data-question="role" data-type="radio" data-correct="connect"><h3>1. Recognize the Changing Role</h3><fieldset><legend>Which statement best describes business technology today?</legend>
+            <label class="choice-row"><input type="radio" name="role" value="office" required> Tools mainly automate office tasks and remain separate from business strategy.</label>
+            <label class="choice-row"><input type="radio" name="role" value="connect"> Systems connect people, processes, data, partners, and decisions across the business.</label>
+            <label class="choice-row"><input type="radio" name="role" value="replace"> Technology replaces managerial judgment after enough operational data have been collected.</label>
+          </fieldset></section>
+          <section class="question-card" data-question="useful" data-type="checkbox" data-correct-values="accurate timely relevant"><h3>2. Identify Useful Information</h3><fieldset><legend>Select every characteristic that makes information useful for a defined business purpose.</legend>
+            <label class="choice-row"><input type="checkbox" name="useful" value="accurate"> Accurate enough for its intended business use.</label>
+            <label class="choice-row"><input type="checkbox" name="useful" value="timely"> Timely enough for the decision it supports.</label>
+            <label class="choice-row"><input type="checkbox" name="useful" value="open"> Available to every partner without access restrictions.</label>
+            <label class="choice-row"><input type="checkbox" name="useful" value="relevant"> Relevant and sufficiently complete for the stated purpose.</label>
+            <label class="choice-row"><input type="checkbox" name="useful" value="permanent"> Retained permanently in case it becomes useful later.</label>
+          </fieldset></section>
+          <section class="question-card" data-question="storage" data-type="matching"><h3>3. Store and Analyze Data</h3><fieldset><legend>Match each information need to the most appropriate resource.</legend>
+            <div class="match-list">
+              <label class="match-row"><span>Repeated, structured lot events</span><select name="storage-events" data-answer="database"><option value="">Choose a resource</option><option value="dashboard">Dashboard</option><option value="database">Operational database</option><option value="analysis">Analytical environment</option></select></label>
+              <label class="match-row"><span>Validated history from several sources</span><select name="storage-history" data-answer="analysis"><option value="">Choose a resource</option><option value="dashboard">Dashboard</option><option value="database">Operational database</option><option value="analysis">Analytical environment</option></select></label>
+              <label class="match-row"><span>Current exceptions and trends for managers</span><select name="storage-exceptions" data-answer="dashboard"><option value="">Choose a resource</option><option value="dashboard">Dashboard</option><option value="database">Operational database</option><option value="analysis">Analytical environment</option></select></label>
+            </div>
+          </fieldset></section>
+          <section class="question-card" data-question="networks" data-type="matching"><h3>4. Compare Network Environments</h3><fieldset><legend>Match each Copper Cup use to its network environment.</legend>
+            <div class="match-list">
+              <label class="match-row"><span>Customers open the public QR page</span><select name="network-public" data-answer="internet"><option value="">Choose an environment</option><option value="internet">Internet</option><option value="intranet">Intranet</option><option value="extranet">Extranet</option><option value="vpn">Virtual private network</option></select></label>
+              <label class="match-row"><span>Employees read internal receiving procedures</span><select name="network-employees" data-answer="intranet"><option value="">Choose an environment</option><option value="internet">Internet</option><option value="intranet">Intranet</option><option value="extranet">Extranet</option><option value="vpn">Virtual private network</option></select></label>
+              <label class="match-row"><span>Approved partners enter lot events</span><select name="network-partners" data-answer="extranet"><option value="">Choose an environment</option><option value="internet">Internet</option><option value="intranet">Intranet</option><option value="extranet">Extranet</option><option value="vpn">Virtual private network</option></select></label>
+              <label class="match-row"><span>An administrator reaches restricted resources remotely</span><select name="network-admin" data-answer="vpn"><option value="">Choose an environment</option><option value="internet">Internet</option><option value="intranet">Intranet</option><option value="extranet">Extranet</option><option value="vpn">Virtual private network</option></select></label>
+            </div>
+          </fieldset></section>
+          <section class="question-card" data-question="lanwan" data-type="matching"><h3>5. Distinguish LAN and WAN</h3><fieldset><legend>Classify each connection by geographic scope.</legend>
+            <div class="match-list">
+              <label class="match-row"><span>Registers, printer, and office computer inside one cafe</span><select name="scope-cafe" data-answer="lan"><option value="">Choose a network</option><option value="lan">LAN</option><option value="wan">WAN</option></select></label>
+              <label class="match-row"><span>Business locations and partners across distant regions</span><select name="scope-partners" data-answer="wan"><option value="">Choose a network</option><option value="lan">LAN</option><option value="wan">WAN</option></select></label>
+            </div>
+          </fieldset></section>
+          <section class="question-card" data-question="cloud" data-type="checkbox" data-correct-values="access scale outage"><h3>6. Evaluate Cloud Computing</h3><fieldset><legend>Select every statement that captures a realistic cloud benefit or tradeoff.</legend>
+            <label class="choice-row"><input type="checkbox" name="cloud" value="access"> Partners can access approved records without Copper Cup operating its own server.</label>
+            <label class="choice-row"><input type="checkbox" name="cloud" value="scale"> Capacity can expand as the pilot adds users or records.</label>
+            <label class="choice-row"><input type="checkbox" name="cloud" value="provider"> The provider assumes full responsibility for security, privacy, configuration, and recovery.</label>
+            <label class="choice-row"><input type="checkbox" name="cloud" value="outage"> Internet or provider outages can interrupt access to records.</label>
+            <label class="choice-row"><input type="checkbox" name="cloud" value="switch"> Switching providers is always quick, complete, dependable, and cost-free for the business.</label>
+          </fieldset></section>
+          <section class="question-card" data-question="web" data-type="matching"><h3>7. Diagnose a Connectivity Claim</h3><fieldset><legend>Identify the inaccurate claim, then choose the best correction.</legend>
+            <div class="match-list">
+              <label class="match-row"><span>Inaccurate claim</span><select name="web-error" data-answer="alone"><option value="">Choose a claim</option><option value="broadband">Broadband supported richer interactive services.</option><option value="capacity">5G can improve mobile capacity and responsiveness.</option><option value="alone">5G alone created Web 2.0 and Web3.</option></select></label>
+              <label class="match-row"><span>Best correction</span><select name="web-correction" data-answer="enabler"><option value="">Choose a correction</option><option value="unrelated">Connectivity is unrelated to interactive web services.</option><option value="enabler">Connectivity enables services; Web3 also depends on other technologies and governance.</option><option value="definition">5G and Web3 are different names for the same network.</option></select></label>
+            </div>
+          </fieldset></section>
+          <section class="question-card" data-question="risk" data-type="matching"><h3>8. Classify People and Technology Risk</h3><fieldset><legend>Match each action to the issue it most directly addresses.</legend>
+            <div class="match-list">
+              <label class="match-row"><span>Train employees and define changed responsibilities</span><select name="risk-people" data-answer="hr"><option value="">Choose an issue</option><option value="hr">Human resources</option><option value="security">Security</option><option value="privacy">Privacy</option><option value="stability">Stability</option></select></label>
+              <label class="match-row"><span>Use role-based access and multifactor authentication</span><select name="risk-security" data-answer="security"><option value="">Choose an issue</option><option value="hr">Human resources</option><option value="security">Security</option><option value="privacy">Privacy</option><option value="stability">Stability</option></select></label>
+              <label class="match-row"><span>Limit personal data and establish deletion rules</span><select name="risk-privacy" data-answer="privacy"><option value="">Choose an issue</option><option value="hr">Human resources</option><option value="security">Security</option><option value="privacy">Privacy</option><option value="stability">Stability</option></select></label>
+              <label class="match-row"><span>Test backups and maintain an offline procedure</span><select name="risk-stability" data-answer="stability"><option value="">Choose an issue</option><option value="hr">Human resources</option><option value="security">Security</option><option value="privacy">Privacy</option><option value="stability">Stability</option></select></label>
+            </div>
+          </fieldset></section>
+          <section class="question-card" data-question="program" data-type="radio" data-correct="applied"><h3>9. Connect Charter, Mission, and Practice</h3><fieldset><legend>Which statement best connects the department's work to ASU's Charter and W. P. Carey's mission and vision?</legend>
+            <label class="choice-row"><input type="radio" name="program" value="single" required> Narrow degree pathways, proprietary research, and vendor priorities connect IS mainly to short-term technical employment.</label>
+            <label class="choice-row"><input type="radio" name="program" value="applied"> Multiple accessible degree pathways, impactful research, responsible technology, and community engagement connect IS to those commitments.</label>
+            <label class="choice-row"><input type="radio" name="program" value="closed"> Selective degree pathways, isolated research, and unrestricted automation connect IS mainly to technology adoption goals.</label>
+          </fieldset></section>
+          <section class="question-card" data-question="decision" data-type="radio" data-correct="minimum"><h3>10. Choose a Traceability Pilot</h3><fieldset><legend>Which configuration best fits Copper Cup's defined purpose?</legend>
+            <label class="choice-row"><input type="radio" name="decision" value="everything" required> Pilot broad partner and customer data with vendor defaults to preserve future analysis options.</label>
+            <label class="choice-row"><input type="radio" name="decision" value="files"> Use partner spreadsheets and manual review first to avoid new platform costs and dependencies.</label>
+            <label class="choice-row"><input type="radio" name="decision" value="minimum"> Pilot necessary verified fields with role-based access, tested recovery, and a vendor exit plan.</label>
+          </fieldset></section>
+
+          <div class="optional-box">
+            <h3>Optional Take-Away Notes</h3>
+            <p><strong><em>Not scored.</em></strong> These responses stay in your browser and appear in your printed take-away.</p>
+            <label for="pilot-recommendation">Which pilot configuration would you explore?</label>
+            <select id="pilot-recommendation" name="pilotRecommendation">
+              <option value="">Select a configuration</option>
+              <option value="Collect Everything">Collect Everything</option>
+              <option value="Minimum-Useful Pilot">Minimum-Useful Pilot</option>
+              <option value="Separate Files">Separate Files</option>
+            </select>
+            <label for="path-note">Degree, career, involvement, or safeguard connection</label>
+            <textarea id="path-note" name="pathNote" placeholder="Name one path you would explore or one safeguard the pilot should require."></textarea>
+          </div>
+          <div id="form-error" class="error-message" role="alert" tabindex="-1" hidden></div>
+          <div class="controls">
+            <button id="check-practice" type="submit">Check My Information Systems Reading</button>
+            <button class="secondary-button" id="reset-practice" type="button">Reset</button>
+          </div>
+        </form>
+        <section id="practice-feedback" class="feedback" aria-live="polite" tabindex="-1" hidden>
+          <h3>Information Systems Feedback</h3>
+          <p id="score-line"></p>
+          <div id="feedback-list"></div>
+        </section>
+        <div class="completion-controls" id="completion-controls">
+          <h3>Review and Submit</h3>
+          <p id="completion-message">Complete all 10 objective checks to activate the Canvas review and submission step.</p>
+          <button id="review-submit" type="button" disabled>Review and Submit to Canvas</button>
+        </div>
+      </article>
+
+      <article class="tab-panel" id="panel-submit" role="tabpanel" tabindex="0" aria-labelledby="tab-submit" hidden>
+        <h2>Required Final Step: Submit Your Score to Canvas</h2>
+        <p>Your objective checks are complete. Review the summary and select the submission button. Your score is not sent automatically.</p>
+        <div class="score-summary" aria-label="Completion summary">
+          <div class="summary-item"><strong id="final-score">0/100</strong>Current objective score</div>
+          <div class="summary-item"><strong>10/10</strong>Objective checks complete</div>
+          <div class="summary-item"><strong>Unscored</strong>Pilot preference and note</div>
+        </div>
+        <div class="callout">
+          <h3>Information Systems Takeaway</h3>
+          <p>An effective information system aligns people, processes, data, and technology with a defined purpose while managing quality, access, privacy, security, and continuity.</p>
+          <p><strong>Your pilot preference:</strong> <span id="selected-recommendation">No configuration selected.</span></p>
+          <p><strong>Your connection or safeguard:</strong> <span id="path-summary">No note entered.</span></p>
+        </div>
+        <button class="submit-button" id="submit-score" type="button">Submit Score to Canvas</button>
+        <button class="secondary-button" id="print-takeaway-button" type="button">Print to PDF</button>
+        <div class="submission-status" id="submission-status" role="status" aria-live="polite">Score not yet submitted.</div>
+      </article>
+    </main>
+
+    <section class="print-takeaway" id="print-takeaway" aria-label="Printable Information Systems take-away">
+      <p><strong>WPC 150</strong></p>
+      <h1>The Story of the Bean: Information Systems Take-Away</h1>
+      <div class="print-summary">
+        <div><strong id="print-score">0 out of 100</strong>Objective score</div>
+        <div><strong id="print-checked">0 of 10</strong>Objective checks</div>
+        <div><strong id="print-submission">Not confirmed</strong>Canvas submission</div>
+      </div>
+      <h2>Key Takeaway</h2>
+      <p>An effective information system aligns people, processes, data, and technology with a defined purpose while managing quality, access, privacy, security, and continuity.</p>
+      <h2>Your Optional Notes</h2>
+      <p><strong>Pilot preference:</strong> <span id="print-recommendation">No configuration selected.</span></p>
+      <p><strong>Connection or safeguard:</strong> <span id="print-path">No note entered.</span></p>
+      <h2>Objective Results</h2>
+      <ol class="print-results" id="print-results"></ol>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const activity = document.getElementById("is-activity");
+      const tabs = Array.from(activity.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(activity.querySelectorAll('[role="tabpanel"]'));
+      function visibleTabs() { return tabs.filter(tab => !tab.hidden); }
+      function activateTab(tab, moveFocus) {
+        if (!tab || tab.hidden) return;
+        tabs.forEach(item => {
+          const selected = item === tab;
+          item.setAttribute("aria-selected", selected ? "true" : "false");
+          item.tabIndex = selected ? 0 : -1;
+        });
+        panels.forEach(panel => { panel.hidden = panel.id !== tab.getAttribute("aria-controls"); });
+        if (moveFocus) tab.focus();
+      }
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => activateTab(tab, false));
+        tab.addEventListener("keydown", event => {
+          const available = visibleTabs();
+          const index = available.indexOf(tab);
+          let nextIndex = null;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % available.length;
+          if (event.key === "ArrowLeft") nextIndex = (index - 1 + available.length) % available.length;
+          if (event.key === "Home") nextIndex = 0;
+          if (event.key === "End") nextIndex = available.length - 1;
+          if (nextIndex !== null) {
+            event.preventDefault();
+            activateTab(available[nextIndex], true);
+          }
+        });
+      });
+
+      let scormAPI = null;
+      let scormInitialized = false;
+      let scoreSubmitted = false;
+      function findAPI(startWindow) {
+        let current = startWindow;
+        let attempts = 0;
+        while (current && attempts < 8) {
+          try {
+            if (current.API) return current.API;
+            if (current.parent === current) break;
+            current = current.parent;
+          } catch (error) { break; }
+          attempts += 1;
+        }
+        return null;
+      }
+      function scormInit() {
+        scormAPI = findAPI(window) || (window.opener ? findAPI(window.opener) : null);
+        if (!scormAPI) return false;
+        const initialized = scormAPI.LMSInitialize("");
+        scormInitialized = initialized === true || initialized === "true";
+        if (!scormInitialized) return false;
+        const status = scormAPI.LMSGetValue("cmi.core.lesson_status");
+        if (!status || status === "not attempted") {
+          scormAPI.LMSSetValue("cmi.core.lesson_status", "incomplete");
+          scormAPI.LMSCommit("");
+        }
+        return true;
+      }
+      function submitToCanvas(score) {
+        if (!scormInitialized || !scormAPI) {
+          return { sent: false, message: `Local preview: your score is ${score} out of 100, but no Canvas SCORM connection was found.` };
+        }
+        scormAPI.LMSSetValue("cmi.core.score.min", "0");
+        scormAPI.LMSSetValue("cmi.core.score.max", "100");
+        scormAPI.LMSSetValue("cmi.core.score.raw", String(score));
+        scormAPI.LMSSetValue("cmi.core.lesson_status", "completed");
+        const committed = scormAPI.LMSCommit("");
+        const sent = committed === true || committed === "true";
+        return sent
+          ? { sent: true, message: `Score submitted to Canvas: ${score} out of 100.` }
+          : { sent: false, message: `Canvas did not confirm the submission. Your current score is ${score} out of 100; please try again.` };
+      }
+      window.addEventListener("load", scormInit);
+      window.addEventListener("beforeunload", () => {
+        if (scormInitialized && scormAPI) scormAPI.LMSFinish("");
+      });
+
+      const form = document.getElementById("practice-form");
+      const formError = document.getElementById("form-error");
+      const practiceFeedback = document.getElementById("practice-feedback");
+      const scoreLine = document.getElementById("score-line");
+      const feedbackList = document.getElementById("feedback-list");
+      const completionMessage = document.getElementById("completion-message");
+      const reviewSubmitButton = document.getElementById("review-submit");
+      const submitTab = document.getElementById("tab-submit");
+      const submitButton = document.getElementById("submit-score");
+      const submissionStatus = document.getElementById("submission-status");
+      const finalScore = document.getElementById("final-score");
+      const checkButton = document.getElementById("check-practice");
+      const resetButton = document.getElementById("reset-practice");
+      let currentScore = 0;
+      let practiceChecked = false;
+
+      const decisionKeys = ["role", "useful", "storage", "networks", "lanwan", "cloud", "web", "risk", "program", "decision"];
+      const decisionTitles = {
+        role: "Changing role of technology",
+        useful: "Useful information",
+        storage: "Data storage and analysis",
+        networks: "Network environments",
+        lanwan: "LAN and WAN",
+        cloud: "Cloud computing",
+        web: "Connectivity and the web",
+        risk: "People and technology risk",
+        program: "Charter, mission, and department pathways",
+        decision: "Traceability pilot"
+      };
+      const feedbackMessages = {
+        role: {
+          correct: "Business systems connect work and decisions across organizational boundaries; they are not merely office utilities.",
+          incorrect: "Technology now shapes processes, relationships, products, analytics, and strategy, while human judgment remains necessary."
+        },
+        useful: {
+          correct: "Useful information is fit for purpose: relevant, timely, accurate, complete enough, and available to authorized users.",
+          incorrect: "More detail, broader access, or polished presentation cannot substitute for relevance, quality, and appropriate access."
+        },
+        storage: {
+          correct: "The operational database stores repeated events, the analytical environment holds validated history, and the dashboard presents current exceptions and trends.",
+          incorrect: "Match repeated events to the operational database, validated history to the analytical environment, and current exceptions to the dashboard."
+        },
+        networks: {
+          correct: "The internet is public, an intranet serves insiders, an extranet serves approved partners, and a VPN protects remote access.",
+          incorrect: "These terms describe different scopes and access arrangements; broadband, LAN, and WAN are not substitutes for all four."
+        },
+        lanwan: {
+          correct: "LAN and WAN primarily distinguish geographic scope, not public ownership, wireless use, or a particular cable.",
+          incorrect: "A LAN covers a limited area, while a WAN connects networks over larger distances using varied technologies."
+        },
+        cloud: {
+          correct: "Cloud services can improve scalable access, but organizations retain responsibilities for configuration, continuity, cost, and vendors.",
+          incorrect: "Cloud does not eliminate outages, security work, recurring costs, or dependence on network and provider services."
+        },
+        web: {
+          correct: "Connectivity enabled richer services, but Web3 also depends on computing, cryptography, governance, and business design.",
+          incorrect: "Broadband and 5G are important enablers, but neither alone defines or creates every generation of web service."
+        },
+        risk: {
+          correct: "Training addresses changed work, access controls support security, data limits protect privacy, and tested recovery supports stability.",
+          incorrect: "Connect changed responsibilities with human resources, authentication with security, data limits with privacy, and recovery procedures with stability."
+        },
+        program: {
+          correct: "Multiple pathways, impactful research, responsible technology, and community engagement connect the department to ASU and W. P. Carey commitments.",
+          incorrect: "ASU and W. P. Carey commitments emphasize inclusion, learning, research, engagement, and public value rather than narrow access or technology adoption alone."
+        },
+        decision: {
+          correct: "A bounded pilot tests useful traceability while pairing necessary data with access, continuity, and exit controls.",
+          incorrect: "Collecting without purpose or relying on fragmented files creates privacy, quality, access, and stability problems."
+        }
+      };
+
+      function questionCard(name) { return form.querySelector(`[data-question="${name}"]`); }
+      function cardIsComplete(card) {
+        if (card.dataset.type === "radio") return Boolean(card.querySelector('input[type="radio"]:checked'));
+        if (card.dataset.type === "checkbox") return Boolean(card.querySelector('input[type="checkbox"]:checked'));
+        if (card.dataset.type === "matching") {
+          const selects = Array.from(card.querySelectorAll("select[data-answer]"));
+          return selects.length > 0 && selects.every(select => select.value !== "");
+        }
+        return false;
+      }
+      function cardIsCorrect(card) {
+        if (card.dataset.type === "radio") {
+          const selected = card.querySelector('input[type="radio"]:checked');
+          return Boolean(selected && selected.value === card.dataset.correct);
+        }
+        if (card.dataset.type === "checkbox") {
+          const expected = (card.dataset.correctValues || "").split(" ").filter(Boolean).sort();
+          const selected = Array.from(card.querySelectorAll('input[type="checkbox"]:checked')).map(input => input.value).sort();
+          return expected.length === selected.length && expected.every((value, index) => value === selected[index]);
+        }
+        if (card.dataset.type === "matching") {
+          const selects = Array.from(card.querySelectorAll("select[data-answer]"));
+          return selects.length > 0 && selects.every(select => select.value === select.dataset.answer);
+        }
+        return false;
+      }
+      function missingFields() {
+        return decisionKeys.filter(name => !cardIsComplete(questionCard(name))).map(name => decisionTitles[name]);
+      }
+      function decisionResults() {
+        return decisionKeys.map(name => {
+          const card = questionCard(name);
+          return { name, title: decisionTitles[name], correct: cardIsCorrect(card) };
+        });
+      }
+      function updateOptionalSummary() {
+        const recommendation = document.getElementById("pilot-recommendation").value || "No configuration selected.";
+        const note = document.getElementById("path-note").value.trim() || "No note entered.";
+        document.getElementById("selected-recommendation").textContent = recommendation;
+        document.getElementById("path-summary").textContent = note;
+      }
+      function invalidatePractice() {
+        if (!practiceChecked || scoreSubmitted) return;
+        practiceChecked = false;
+        currentScore = 0;
+        practiceFeedback.hidden = true;
+        feedbackList.replaceChildren();
+        reviewSubmitButton.disabled = true;
+        submitTab.hidden = true;
+        finalScore.textContent = "0/100";
+        completionMessage.textContent = "Complete all 10 objective checks to activate the Canvas review and submission step.";
+        submissionStatus.textContent = "Score not yet submitted.";
+        submissionStatus.className = "submission-status";
+        if (submitTab.getAttribute("aria-selected") === "true") activateTab(document.getElementById("tab-practice"), false);
+      }
+      const objectiveControls = Array.from(form.querySelectorAll(".question-card input, .question-card select"));
+      objectiveControls.forEach(control => control.addEventListener("change", invalidatePractice));
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const missing = missingFields();
+        if (missing.length) {
+          formError.textContent = `Please complete: ${missing.join(", ")}.`;
+          formError.hidden = false;
+          formError.focus();
+          return;
+        }
+        formError.hidden = true;
+        feedbackList.replaceChildren();
+        const decisions = decisionResults();
+        currentScore = decisions.filter(result => result.correct).length * 10;
+        practiceChecked = true;
+        decisions.forEach(result => {
+          const paragraph = document.createElement("p");
+          const label = document.createElement("strong");
+          label.textContent = `${result.title}: `;
+          paragraph.appendChild(label);
+          paragraph.appendChild(document.createTextNode(feedbackMessages[result.name][result.correct ? "correct" : "incorrect"]));
+          feedbackList.appendChild(paragraph);
+        });
+        scoreLine.textContent = `Practice score: ${currentScore} out of 100. This score has not been submitted to Canvas.`;
+        finalScore.textContent = `${currentScore}/100`;
+        practiceFeedback.hidden = false;
+        reviewSubmitButton.disabled = false;
+        submitTab.hidden = false;
+        completionMessage.textContent = `All 10 objective checks are complete. Your current score is ${currentScore} out of 100. Review your results before completing the required Canvas submission step.`;
+        updateOptionalSummary();
+        practiceFeedback.focus();
+      });
+      reviewSubmitButton.addEventListener("click", () => {
+        if (!practiceChecked) return;
+        updateOptionalSummary();
+        activateTab(submitTab, true);
+        document.getElementById("panel-submit").scrollIntoView({ block: "start" });
+      });
+      submitButton.addEventListener("click", () => {
+        if (!practiceChecked) return;
+        const result = submitToCanvas(currentScore);
+        submissionStatus.textContent = result.message;
+        submissionStatus.className = `submission-status${result.sent ? " success" : ""}`;
+        scoreSubmitted = result.sent;
+        if (result.sent) {
+          submitButton.disabled = true;
+          submitButton.textContent = "Score Submitted to Canvas";
+          objectiveControls.forEach(control => { control.disabled = true; });
+          checkButton.disabled = true;
+          resetButton.disabled = true;
+        }
+      });
+      resetButton.addEventListener("click", () => {
+        form.reset();
+        practiceChecked = false;
+        currentScore = 0;
+        formError.hidden = true;
+        practiceFeedback.hidden = true;
+        feedbackList.replaceChildren();
+        reviewSubmitButton.disabled = true;
+        submitTab.hidden = true;
+        finalScore.textContent = "0/100";
+        completionMessage.textContent = "Complete all 10 objective checks to activate the Canvas review and submission step.";
+        submissionStatus.textContent = "Score not yet submitted.";
+        submissionStatus.className = "submission-status";
+      });
+      function preparePrintTakeaway() {
+        const recommendation = document.getElementById("pilot-recommendation").value || "No configuration selected.";
+        const note = document.getElementById("path-note").value.trim() || "No note entered.";
+        document.getElementById("print-score").textContent = `${currentScore} out of 100`;
+        document.getElementById("print-checked").textContent = practiceChecked ? "10 of 10" : "0 of 10";
+        document.getElementById("print-submission").textContent = scoreSubmitted ? "Confirmed" : "Not confirmed";
+        document.getElementById("print-recommendation").textContent = recommendation;
+        document.getElementById("print-path").textContent = note;
+        const printResults = document.getElementById("print-results");
+        printResults.replaceChildren();
+        decisionResults().forEach(result => {
+          const item = document.createElement("li");
+          item.textContent = `${result.title}: ${practiceChecked ? (result.correct ? "Correct" : "Review recommended") : "Not checked"}`;
+          printResults.appendChild(item);
+        });
+      }
+      document.getElementById("print-takeaway-button").addEventListener("click", () => {
+        preparePrintTakeaway();
+        window.print();
+      });
+      window.addEventListener("beforeprint", preparePrintTakeaway);
+    }());
+  </script>
+</body>
+</html>
